@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#10101d">
+<title>NIHO GAMES</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="https://sad.adsgram.ai/js/sad.min.js"></script>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div><div class="brand">🎮 NIHO GAMES</div><small id="welcome">Welcome player</small></div>
+  <div class="avatar" id="avatar">N</div>
+</header>
+<main>
+  <section class="hero">
+    <div class="eyebrow">YOUR POINTS BALANCE</div><div class="balance" id="points">0</div>
+    <div class="muted">⭐ Play games • Complete challenges • Earn points</div>
+  </section>
+
+  <section id="home" class="page active">
+    <div class="section-head"><h2>🔥 Game Arena</h2><span class="pill">PLAY</span></div>
+    <div class="game-grid">
+      <button class="game-card" onclick="startSnake()"><span>🐍</span><b>Snake</b><small>Classic arcade</small></button>
+      <button class="game-card" onclick="startMemory()"><span>🧠</span><b>Memory Match</b><small>Find the pairs</small></button>
+      <button class="game-card" onclick="startQuiz()"><span>⚡</span><b>Quick Quiz</b><small>Earn 5 points</small></button>
+      <button class="game-card" onclick="startPuzzle()"><span>🧩</span><b>Number Puzzle</b><small>Arrange 1–8</small></button>
+      <button class="game-card" onclick="showPage('leaderboard')"><span>🏆</span><b>Leaderboard</b><small>Top players</small></button>
+    </div>
+    <div class="notice">💡 Quiz rewards are checked by the server. Snake and Memory are currently practice games.</div>
+  </section>
+
+  <section id="earn" class="page">
+    <div class="section-head"><h2>📺 Watch & Earn</h2><span class="pill">ADS</span></div>
+    <div class="panel center">
+      <div class="big-emoji">🎁</div><h2>Rewarded Video</h2>
+      <p class="muted">Watch a complete eligible ad to earn points.</p>
+      <div class="reward">+10 ⭐</div>
+      <button class="primary full" id="watchBtn" onclick="watchAd()">Watch Advertisement</button>
+      <p class="tiny muted" id="adStatus">Rewards are credited only after server callback verification.</p>
+    <div class="panel center"><div class="big-emoji">🎯</div><h3>Daily Login Bonus</h3><p class="muted">Claim 3 points once every day.</p><button class="secondary full" onclick="claimDaily()">Claim Daily +3 ⭐</button></div>
+  </section>
+
+  <section id="wallet" class="page">
+    <div class="section-head"><h2>💎 My Wallet</h2></div>
+    <div class="panel wallet-panel"><small>AVAILABLE POINTS</small><div class="balance" id="walletPoints">0 ⭐</div><p class="muted tiny">Points only. No cash withdrawal is enabled.</p></div>
+    <div class="panel"><h3>🎁 Redeem Points</h3><p class="muted tiny">Request a points redemption. This is points-only; no cash conversion or automatic payout is promised. Admin reviews each request.</p><label for="redeemPoints">Points to redeem (minimum 100)</label><input id="redeemPoints" type="number" min="100" step="1" placeholder="100"><label for="redeemNote">Reward / redemption note</label><input id="redeemNote" maxlength="250" placeholder="Describe the reward you request"><button class="primary full" onclick="requestWithdrawal()">Submit Redemption Request</button><p class="tiny muted" id="redeemStatus"></p></div><h3 class="subheading">Redemption requests</h3><div id="withdrawals" class="panel"><p class="muted">No requests yet.</p></div><h3 class="subheading">Recent transactions</h3><div id="history" class="panel"><p class="muted">No transactions yet.</p></div>
+  </section>
+
+  <section id="leaderboard" class="page">
+    <div class="section-head"><h2>🏆 Leaderboard</h2></div><div id="leaderRows" class="panel"><p class="muted">Loading...</p></div>
+  </section>
+
+  <section id="profile" class="page">
+    <div class="section-head"><h2>👤 Profile</h2></div>
+    <div class="panel center"><div class="avatar profile-avatar" id="profileAvatar">N</div><h2 id="profileName">Player</h2><p class="muted" id="profileUsername">Telegram player</p><div class="stats"><div><b id="profilePoints">0</b><small>Points</small></div><div><b id="gamesPlayed">0</b><small>Games played</small></div></div></div>
+    <button class="secondary full" onclick="refreshData()">↻ Refresh account</button>
+  </section>
+
+  <section id="game" class="page">
+    <button class="back" onclick="showPage('home')">← Back to games</button>
+    <h2 id="gameTitle">Game</h2><div id="gameArea" class="panel game-area"></div>
+  </section>
+</main>
+
+<nav class="bottom-nav">
+  <button onclick="showPage('home')" data-page="home"><span>🏠</span><small>Home</small></button>
+  <button onclick="showPage('earn')" data-page="earn"><span>📺</span><small>Earn</small></button>
+  <button onclick="showPage('wallet')" data-page="wallet"><span>🏆</span><small>Rewards</small></button>
+  <button onclick="showPage('profile')" data-page="profile"><span>👤</span><small>Profile</small></button>
+</nav>
+<div id="toast" class="toast"></div>
+<script src="/static/app.js"></script>
+</body></html>
